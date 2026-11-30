@@ -1,5 +1,36 @@
 # @jsprismarine/protocol
 
+## 0.28.0
+
+### Patch Changes
+
+- [#3983](https://github.com/JSPrismarine/JSPrismarine/pull/3983) [`3ed14b2`](https://github.com/JSPrismarine/JSPrismarine/commit/3ed14b290c296fd1616df14f0f1a34cc613a13c7) Thanks [@filiphsps](https://github.com/filiphsps)! - Java Edition players hear the world. A mob's hurt, death and ambient calls, a block placed or broken, and every sound the server plays by name reach a Java client as `Sound Effect`, in the category Java plays them in. The server names each sound by Java's own data: an entity's event by its type where Java's sound registry has it, else the sound its class returns, so a mooshroom moos as a cow; a block's by its Java sound type, at the volume and pitch Java plays it; and a Bedrock sound definition, such as `random.chestopen`, by the Java event that plays it.
+  
+  Bedrock players hear a mob's ambient call again. The sound an entity file's `play_sound`, `spawn_sound`, `angry_sound` or interaction `play_sounds` names, such as `ambient`, `mad` or `milk`, is a level sound event, and now plays as the entity's own, which a Bedrock client voices by the entity's type, instead of as a sound definition of that name, which no client has. A Bedrock client is no longer sent a hurt level sound event beside each blow, which no pinned Bedrock Dedicated Server sends: the client plays an actor's hurt sound with the hurt animation.
+  
+  `@jsprismarine/bedrock-data` exports `java_sounds`, the block sound types and living entities' sounds dumped from the pinned Java server jar. `@jsprismarine/mapping/soundMapping` exports `bedrockSoundToJava`. `@jsprismarine/minecraft` exports `levelSoundEventOf`, which looks a level sound event up by its name. `@jsprismarine/protocol` defines Java's `Sound` and `SoundEntity` packets and `JAVA_SOUND_SOURCES`. The server's `SessionPresenter` gains `playSound`.
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+
+- [`1fc595a`](https://github.com/JSPrismarine/JSPrismarine/commit/1fc595a3b32528ce6ff12a7016c725700076029c) Thanks [@filiphsps](https://github.com/filiphsps)! - Add Java's serverbound `Click Container Button` packet, which a client sends when it presses one of a window's buttons, such as an enchanting table's rows.
+
+- [#3988](https://github.com/JSPrismarine/JSPrismarine/pull/3988) [`cde9319`](https://github.com/JSPrismarine/JSPrismarine/commit/cde931958e8ed6f9db01744c8ea49be3fe588ece) Thanks [@filiphsps](https://github.com/filiphsps)! - Add Java's clientbound `Merchant Offers` and serverbound `Select Trade` packets, and the `itemCost` field type a trade's price is written with.
+
+- [`304af96`](https://github.com/JSPrismarine/JSPrismarine/commit/304af9605f3d0a6a7675c33849bd5d54e0cca92a) Thanks [@filiphsps](https://github.com/filiphsps)! - Add Java's serverbound `Rename Item` packet, which a client sends as a player types a name into an anvil's field.
+
+- [#3990](https://github.com/JSPrismarine/JSPrismarine/pull/3990) [`711f3d9`](https://github.com/JSPrismarine/JSPrismarine/commit/711f3d91b00e7ef38d88ca0da67aa485bd29996f) Thanks [@filiphsps](https://github.com/filiphsps)! - Read and write a Java villager's data in `Set Entity Metadata`: its type, profession and level under the `VillagerData` serializer, at `JavaEntityDataIndex.VillagerData`. `VILLAGER_PROFESSIONS` and `VILLAGER_TYPES` name the ids it carries.
+- Updated dependencies [[`3ed14b2`](https://github.com/JSPrismarine/JSPrismarine/commit/3ed14b290c296fd1616df14f0f1a34cc613a13c7), [`5cb97e9`](https://github.com/JSPrismarine/JSPrismarine/commit/5cb97e94daa518c076694e1ab589169f36de40a7), [`068721f`](https://github.com/JSPrismarine/JSPrismarine/commit/068721f3e0d1cf1a8a2d2f56dc75e11e06de089d), [`0f2c186`](https://github.com/JSPrismarine/JSPrismarine/commit/0f2c186a19d9c08ec9ae99b551cb07dfde10bdb2), [`b7b311a`](https://github.com/JSPrismarine/JSPrismarine/commit/b7b311a2c1a3e9692b30fd5fe5ea1694be6a1ad5), [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121), [`6321e33`](https://github.com/JSPrismarine/JSPrismarine/commit/6321e33e192dd76c2b6ad589abf9dd78dbbdc68f), [`b8681e4`](https://github.com/JSPrismarine/JSPrismarine/commit/b8681e4290a79cf2c169096c9bd1fa4a9fe05c61), [`65161af`](https://github.com/JSPrismarine/JSPrismarine/commit/65161af0f2b1cbbded9e3ac987f837e142f7ef44), [`89ae12e`](https://github.com/JSPrismarine/JSPrismarine/commit/89ae12e4bc77970f3f6233731659db7bb1b94454), [`27a77f1`](https://github.com/JSPrismarine/JSPrismarine/commit/27a77f17540c5a5529c8a8501ac91f69f589885b), [`b3cfe3e`](https://github.com/JSPrismarine/JSPrismarine/commit/b3cfe3ecaf42867c622c362741f09b29adbc8956), [`3644077`](https://github.com/JSPrismarine/JSPrismarine/commit/3644077e99595d53a6a47381a3c889e12013687a)]:
+  - @jsprismarine/minecraft@0.28.0
+  - @jsprismarine/blocks@0.28.0
+  - @jsprismarine/binaryutils@0.28.0
+  - @jsprismarine/content@0.28.0
+  - @jsprismarine/errors@0.28.0
+  - @jsprismarine/items@0.28.0
+  - @jsprismarine/math@0.28.0
+  - @jsprismarine/nbt@0.28.0
+  - @jsprismarine/packs@0.28.0
+  - @jsprismarine/recipes@0.28.0
+
 ## 0.27.0
 
 ### Minor Changes

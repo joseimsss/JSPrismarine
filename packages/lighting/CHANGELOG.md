@@ -1,5 +1,15 @@
 # @jsprismarine/lighting
 
+## 0.28.0
+
+### Patch Changes
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+
+- [#3982](https://github.com/JSPrismarine/JSPrismarine/pull/3982) [`ef2901d`](https://github.com/JSPrismarine/JSPrismarine/commit/ef2901d78ecbd4f6917ae4ad7a538a4ef88d7887) Thanks [@filiphsps](https://github.com/filiphsps)! - Sending a chunk to a Java player costs far less light work. The server read each chunk's light one block at a time, and every read settled the chunk and its eight neighbors, so one chunk paid that bookkeeping hundreds of thousands of times. `LightEngine.getSectionLight` reads a whole section's levels in one call, and the server settles the chunk once for each section it sends.
+- Updated dependencies [[`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121), [`89ae12e`](https://github.com/JSPrismarine/JSPrismarine/commit/89ae12e4bc77970f3f6233731659db7bb1b94454)]:
+  - @jsprismarine/errors@0.28.0
+
 ## 0.27.0
 
 ### Patch Changes

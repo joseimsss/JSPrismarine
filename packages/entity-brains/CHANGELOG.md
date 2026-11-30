@@ -1,5 +1,19 @@
 # @jsprismarine/entity-brains
 
+## 0.28.0
+
+### Minor Changes
+
+- [#3990](https://github.com/JSPrismarine/JSPrismarine/pull/3990) [`d664b77`](https://github.com/JSPrismarine/JSPrismarine/commit/d664b777161ace5148c438cadc2d4a19503baf0f) Thanks [@filiphsps](https://github.com/filiphsps)! - Villagers take jobs as Java's do. A villager with no profession claims a workstation within 48 blocks, walks to it, and takes the profession that works there once it is within two blocks, with its happy particles; a nitwit never does. A villager that loses its workstation before it has traded goes back to having no profession, and its offers are drawn again for the next one it takes. Villagers also look for beds, bells and workstations 48 blocks out, as Java's do, rather than 14.
+  
+  Breaking: `VillagerProfession` in `@jsprismarine/entity-brains` replaces `jobSitePoi` with `heldJobSite` and `acquirableJobSite`, which `villagerProfession(id)` builds for a profession id, and `EntityScene` in `@jsprismarine/prismarine` gains the required `setVillagerProfession` and `villagerStanding`.
+
+### Patch Changes
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+- Updated dependencies [[`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121), [`89ae12e`](https://github.com/JSPrismarine/JSPrismarine/commit/89ae12e4bc77970f3f6233731659db7bb1b94454)]:
+  - @jsprismarine/errors@0.28.0
+
 ## 0.27.0
 
 ### Patch Changes

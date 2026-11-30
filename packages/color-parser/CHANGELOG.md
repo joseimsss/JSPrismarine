@@ -1,5 +1,11 @@
 # @jsprismarine/color-parser
 
+## 0.28.0
+
+### Patch Changes
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+
 ## 0.27.0
 
 ### Patch Changes

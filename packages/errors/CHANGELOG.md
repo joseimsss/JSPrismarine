@@ -1,5 +1,13 @@
 # @jsprismarine/color-parser
 
+## 0.28.0
+
+### Patch Changes
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+
+- [#3974](https://github.com/JSPrismarine/JSPrismarine/pull/3974) [`89ae12e`](https://github.com/JSPrismarine/JSPrismarine/commit/89ae12e4bc77970f3f6233731659db7bb1b94454) Thanks [@filiphsps](https://github.com/filiphsps)! - The native networking library has `Cfb8`, AES-128 in CFB8 mode, the cipher a Java Edition connection runs after its login. It runs in the TLS library the library links, which uses the CPU's AES instructions where it has them. `Cfb8.create` returns `undefined` when no library for the machine loads, or the one that loads was built before the cipher. `openLibrary` binds the library and checks its interface without opening an event queue.
+
 ## 0.27.0
 
 ### Minor Changes

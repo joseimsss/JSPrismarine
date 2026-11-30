@@ -1,5 +1,19 @@
 # @jsprismarine/engine-systems
 
+## 0.28.0
+
+### Patch Changes
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+
+- [#3986](https://github.com/JSPrismarine/JSPrismarine/pull/3986) [`0ad9d24`](https://github.com/JSPrismarine/JSPrismarine/commit/0ad9d24846989d43ed3ea9754cdda414758e18df) Thanks [@filiphsps](https://github.com/filiphsps)! - A player exploring no longer makes every server tick re-sort and re-check thousands of waiting fluid ticks. A due tick in a chunk that may not tick yet, such as water at the edge of the loaded world, stayed in one queue with the others, and each game tick sorted it again and asked, once for each such tick, whether its chunk may tick. `TickList` now holds those ticks by chunk and asks once a game tick for each chunk. The ticks that run, and their order, are unchanged.
+
+- [`d26e0fb`](https://github.com/JSPrismarine/JSPrismarine/commit/d26e0fb1312096f7a87fc7cd8052ccde4c801bfc) Thanks [@filiphsps](https://github.com/filiphsps)! - Read every redstone source's signal from its Java state through the mapping, as Java's own `getSignal` and `getDirectSignal` do. Observers and repeaters powered the north side whatever way they faced, because the engine read state names the palette does not use. Lightning rods, tripwire hooks, lecterns, sculk sensors, target blocks, jukeboxes and trapped chests were not signal sources at all. A lever still reads its power from `open_bit`, as a Bedrock lever stores it.
+- Updated dependencies [[`3ed14b2`](https://github.com/JSPrismarine/JSPrismarine/commit/3ed14b290c296fd1616df14f0f1a34cc613a13c7), [`5cb97e9`](https://github.com/JSPrismarine/JSPrismarine/commit/5cb97e94daa518c076694e1ab589169f36de40a7), [`068721f`](https://github.com/JSPrismarine/JSPrismarine/commit/068721f3e0d1cf1a8a2d2f56dc75e11e06de089d), [`0f2c186`](https://github.com/JSPrismarine/JSPrismarine/commit/0f2c186a19d9c08ec9ae99b551cb07dfde10bdb2), [`b7b311a`](https://github.com/JSPrismarine/JSPrismarine/commit/b7b311a2c1a3e9692b30fd5fe5ea1694be6a1ad5), [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121), [`6321e33`](https://github.com/JSPrismarine/JSPrismarine/commit/6321e33e192dd76c2b6ad589abf9dd78dbbdc68f), [`b8681e4`](https://github.com/JSPrismarine/JSPrismarine/commit/b8681e4290a79cf2c169096c9bd1fa4a9fe05c61), [`65161af`](https://github.com/JSPrismarine/JSPrismarine/commit/65161af0f2b1cbbded9e3ac987f837e142f7ef44), [`89ae12e`](https://github.com/JSPrismarine/JSPrismarine/commit/89ae12e4bc77970f3f6233731659db7bb1b94454), [`27a77f1`](https://github.com/JSPrismarine/JSPrismarine/commit/27a77f17540c5a5529c8a8501ac91f69f589885b), [`b3cfe3e`](https://github.com/JSPrismarine/JSPrismarine/commit/b3cfe3ecaf42867c622c362741f09b29adbc8956), [`3644077`](https://github.com/JSPrismarine/JSPrismarine/commit/3644077e99595d53a6a47381a3c889e12013687a)]:
+  - @jsprismarine/mapping@0.28.0
+  - @jsprismarine/blocks@0.28.0
+  - @jsprismarine/errors@0.28.0
+
 ## 0.27.0
 
 ### Patch Changes

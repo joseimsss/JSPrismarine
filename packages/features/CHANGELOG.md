@@ -1,5 +1,16 @@
 # @jsprismarine/features
 
+## 0.28.0
+
+### Patch Changes
+
+- [#3983](https://github.com/JSPrismarine/JSPrismarine/pull/3983) [`ac434fc`](https://github.com/JSPrismarine/JSPrismarine/commit/ac434fcbd454e8901ed82a3d1414c775b82d8b25) Thanks [@filiphsps](https://github.com/filiphsps)! - `betweenClosed` walks a box in Java's `BlockPos.betweenClosed` order, x fastest, then y, then z ([#3976](https://github.com/JSPrismarine/JSPrismarine/issues/3976)). It ran x outermost and z fastest, so a feature that draws from its random once per position, such as `block_pile`, picked different cells than Java for the same seed.
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+- Updated dependencies [[`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121), [`89ae12e`](https://github.com/JSPrismarine/JSPrismarine/commit/89ae12e4bc77970f3f6233731659db7bb1b94454)]:
+  - @jsprismarine/errors@0.28.0
+  - @jsprismarine/worldgen@0.28.0
+
 ## 0.27.0
 
 ### Patch Changes

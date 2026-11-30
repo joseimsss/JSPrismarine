@@ -1,5 +1,12 @@
 # @jsprismarine/parity
 
+## 0.28.0
+
+### Patch Changes
+
+- Updated dependencies [[`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121)]:
+  - @jsprismarine/management-protocol@0.28.0
+
 ## 0.27.0
 
 ### Patch Changes

@@ -1,5 +1,15 @@
 # @jsprismarine/java-packs
 
+## 0.28.0
+
+### Patch Changes
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+
+- [#3987](https://github.com/JSPrismarine/JSPrismarine/pull/3987) [`4272b15`](https://github.com/JSPrismarine/JSPrismarine/commit/4272b152fbbb8301f1d04a553f4e9aa8a580beac) Thanks [@filiphsps](https://github.com/filiphsps)! - Read each pack's `item_texture.json` and `terrain_texture.json` once per conversion. The custom content conversion used to parse the file again for every material of every custom block state, which stalled a server's ticks for seconds after an addon with many block states was installed.
+- Updated dependencies [[`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121)]:
+  - @jsprismarine/packs@0.28.0
+
 ## 0.27.0
 
 ### Minor Changes

@@ -1,5 +1,141 @@
 # @jsprismarine/prismarine
 
+## 0.28.0
+
+### Minor Changes
+
+- [#3983](https://github.com/JSPrismarine/JSPrismarine/pull/3983) [`3ed14b2`](https://github.com/JSPrismarine/JSPrismarine/commit/3ed14b290c296fd1616df14f0f1a34cc613a13c7) Thanks [@filiphsps](https://github.com/filiphsps)! - Java Edition players hear the world. A mob's hurt, death and ambient calls, a block placed or broken, and every sound the server plays by name reach a Java client as `Sound Effect`, in the category Java plays them in. The server names each sound by Java's own data: an entity's event by its type where Java's sound registry has it, else the sound its class returns, so a mooshroom moos as a cow; a block's by its Java sound type, at the volume and pitch Java plays it; and a Bedrock sound definition, such as `random.chestopen`, by the Java event that plays it.
+  
+  Bedrock players hear a mob's ambient call again. The sound an entity file's `play_sound`, `spawn_sound`, `angry_sound` or interaction `play_sounds` names, such as `ambient`, `mad` or `milk`, is a level sound event, and now plays as the entity's own, which a Bedrock client voices by the entity's type, instead of as a sound definition of that name, which no client has. A Bedrock client is no longer sent a hurt level sound event beside each blow, which no pinned Bedrock Dedicated Server sends: the client plays an actor's hurt sound with the hurt animation.
+  
+  `@jsprismarine/bedrock-data` exports `java_sounds`, the block sound types and living entities' sounds dumped from the pinned Java server jar. `@jsprismarine/mapping/soundMapping` exports `bedrockSoundToJava`. `@jsprismarine/minecraft` exports `levelSoundEventOf`, which looks a level sound event up by its name. `@jsprismarine/protocol` defines Java's `Sound` and `SoundEntity` packets and `JAVA_SOUND_SOURCES`. The server's `SessionPresenter` gains `playSound`.
+
+- [#3983](https://github.com/JSPrismarine/JSPrismarine/pull/3983) [`6567e1c`](https://github.com/JSPrismarine/JSPrismarine/commit/6567e1c3631c70c7b91e97f3d6c33563be99477f) Thanks [@filiphsps](https://github.com/filiphsps)! - End gateways teleport whatever steps into them. A gateway in the End with no exit finds one as Java does, building an island and a return gateway past the outer islands' edge, and records it for later trips. A use starts the gateway's 40 tick cooldown and shows Bedrock clients its beam. `@jsprismarine/prismarine/world/portal/gateway` exports the exit search.
+
+- [`8a33f87`](https://github.com/JSPrismarine/JSPrismarine/commit/8a33f87a781d3df205d680d89254db99813f680e) Thanks [@filiphsps](https://github.com/filiphsps)! - Open an anvil for a Java player. Its screen is numbered as vanilla's anvil menu: a click moves stacks into its two inputs, the name typed into its field is kept, and the result is shown with its cost each time an input or the name changes. Taking the result uses the anvil, as Bedrock's request does.
+  
+  Breaking: `SessionPresenter` gains a required `showAnvilResult(window, result, cost)`, so a presenter written outside this package has to implement it to type-check.
+
+- [`ddffdb5`](https://github.com/JSPrismarine/JSPrismarine/commit/ddffdb5a3f5f9049960cc78959621b5188b1b408) Thanks [@filiphsps](https://github.com/filiphsps)! - Open an enchanting table for a Java player. Its screen is numbered as vanilla's enchantment menu: a click moves an item into the table's item slot and lapis into its lapis slot, the three rows are shown with their costs and hints, and pressing a row enchants the item, spending lapis and levels. A Bedrock player is shown the same rows through the presenter.
+  
+  Breaking: `SessionPresenter` gains a required `showEnchantOffers(window, offers, seed)`, so a presenter written outside this package has to implement it to type-check. `showEnchantingTable`, `sendEnchantOptions` and `enchantOptionsOf` are gone from `enchantment/enchantingTable`: `refreshEnchantOptions` redraws an open table's rows for both editions.
+
+- [#3988](https://github.com/JSPrismarine/JSPrismarine/pull/3988) [`39c62ae`](https://github.com/JSPrismarine/JSPrismarine/commit/39c62ae85e526b0b88c01c64d9d13d3f9959f1f5) Thanks [@filiphsps](https://github.com/filiphsps)! - Trade with villagers and wandering traders from a Java client. The trader's screen opens under its Java title with its offers, at the prices the player pays now, and the trader's level and experience. Picking an offer moves its payment in from the inventory, and taking the result trades, as Bedrock's request does.
+  
+  Breaking: `SessionPresenter.openTrade` takes the player's inventory after the window, and `TradeSource` gains a required `experience`, so a presenter or a trade source written outside this package has to add them to type-check.
+
+- [#3983](https://github.com/JSPrismarine/JSPrismarine/pull/3983) [`4282561`](https://github.com/JSPrismarine/JSPrismarine/commit/4282561ef16a2ad438a519d152da053f441c0817) Thanks [@filiphsps](https://github.com/filiphsps)! - A Bedrock client's loading screen report decodes into the new `openLoadingScreen` and `closeLoadingScreen` intents, which carry the screen's id. Their handlers release a world change's arrival columns and finish the change, as `ServerboundLoadingScreenHandler` did, and a plugin can register an intent handler of either kind. The join screen, which carries no id, is logged and decodes into nothing.
+
+- [#3970](https://github.com/JSPrismarine/JSPrismarine/pull/3970) [`7da42ba`](https://github.com/JSPrismarine/JSPrismarine/commit/7da42ba75ea3e3363ba6322611f0f18579cd9bdd) Thanks [@filiphsps](https://github.com/filiphsps)! - Pick a block into the hand for Bedrock and Java players. A stack of the block's item in the hotbar is selected, and one elsewhere in the inventory trades places with a hotbar slot. A creative player who carries none is given one. A script that sets a player's selected slot now reaches a Java player too.
+  
+  Breaking: `SessionPresenter` gains a required `showHeldSlot(slot)`, so a presenter written outside this package has to implement it to type-check.
+
+- [#3990](https://github.com/JSPrismarine/JSPrismarine/pull/3990) [`d664b77`](https://github.com/JSPrismarine/JSPrismarine/commit/d664b777161ace5148c438cadc2d4a19503baf0f) Thanks [@filiphsps](https://github.com/filiphsps)! - Villagers take jobs as Java's do. A villager with no profession claims a workstation within 48 blocks, walks to it, and takes the profession that works there once it is within two blocks, with its happy particles; a nitwit never does. A villager that loses its workstation before it has traded goes back to having no profession, and its offers are drawn again for the next one it takes. Villagers also look for beds, bells and workstations 48 blocks out, as Java's do, rather than 14.
+  
+  Breaking: `VillagerProfession` in `@jsprismarine/entity-brains` replaces `jobSitePoi` with `heldJobSite` and `acquirableJobSite`, which `villagerProfession(id)` builds for a profession id, and `EntityScene` in `@jsprismarine/prismarine` gains the required `setVillagerProfession` and `villagerStanding`.
+
+- [#3990](https://github.com/JSPrismarine/JSPrismarine/pull/3990) [`0f67eee`](https://github.com/JSPrismarine/JSPrismarine/commit/0f67eee03ad9eb206ab484cf8b712fbc6ba2ff2d) Thanks [@filiphsps](https://github.com/filiphsps)! - Show a villager's profession and level on both editions. A Java client is sent the villager's data, so it dresses the villager for its biome and its job and draws the badge of its level, and a Bedrock client is sent the villager's trading tier, which it draws the badge from. Both change as the villager takes a job, loses it or levels up.
+  
+  `ShownEntityState` gains an optional `villager`, the type, profession and level a presenter of another edition shows.
+
+### Patch Changes
+
+- [`8c271c4`](https://github.com/JSPrismarine/JSPrismarine/commit/8c271c4143376b35b9fc254372f718d88944bffe) Thanks [@filiphsps](https://github.com/filiphsps)! - Take an anvil's result as vanilla does. The result keeps the prior work penalty the anvil raised, so the next use of the item costs more. A repair with materials spends only the materials it used and leaves the rest in the right slot, a rename leaves the right slot alone, and a creative player pays no levels.
+
+- [`534c823`](https://github.com/JSPrismarine/JSPrismarine/commit/534c823c52b3c564a5b1a12d72469e33909844c7) Thanks [@filiphsps](https://github.com/filiphsps)! - Blow up a bed or a charged respawn anchor where it cannot work as Java does. A bed is used where the dimension type's `bed_works` is off, and an anchor where `respawn_anchor_works` is off. Both halves of the bed go without dropping, and the blast is power 5 and sets fire. Before, the bed family dropped the bed and primed a power 4 TNT by dimension name, and anchors did nothing. `explode` takes a new `fire` option, and `bedOtherHalfOf` finds a bed's other half.
+
+- [`71c07fd`](https://github.com/JSPrismarine/JSPrismarine/commit/71c07fdd3b13f59ecef33f169e4700628e265cab) Thanks [@filiphsps](https://github.com/filiphsps)! - Move and land mobs as Java does on soul sand, honey, slime and beds. Soul sand and honey keep 0.4 of a body's speed, and honey halves a jump. Slime and beds bounce a falling body back up, and a bounce counts as the landing that pays for the fall. A fall onto a bed counts half its distance. Hay and honey deal a fifth of the fall damage to mobs and players instead of none.
+
+- [`82252a3`](https://github.com/JSPrismarine/JSPrismarine/commit/82252a3f77ea91506f2052f13ecf1e8fa3925faa) Thanks [@filiphsps](https://github.com/filiphsps)! - Spawn what a block makes where Java does, rather than on the block's corner: primed TNT, a spawner's or a portal's mob and a hatchling on the middle of the block's floor, and a block's experience from its middle. The content entity access now spawns at the point it is given in every host.
+
+- [`40bb39e`](https://github.com/JSPrismarine/JSPrismarine/commit/40bb39e61ab506129ec2fcfc41e86f2e0d10b041) Thanks [@filiphsps](https://github.com/filiphsps)! - Stack blocks the way Java's `canBeReplaced` does. Clicking the top of a bottom slab with the same slab now makes the double slab instead of a slab in the block above. A candle, sea pickle, turtle egg or flower bed takes one more of itself up to four, and snow takes a layer. The new `stacksOnto` and `stackedStateOf` in `rules/javaPlacement` decide this. The slab and candle families no longer stack in `onPlace`. Weathered copper double slabs no longer take a half. The server's placement decision moved to `@jsprismarine/prismarine/item/placementState`.
+
+- [`844c9a1`](https://github.com/JSPrismarine/JSPrismarine/commit/844c9a1887e0afccca82250ace257bb4360d5638) Thanks [@filiphsps](https://github.com/filiphsps)! - Bone meal asks the block whether it takes the bone meal. `WorldActions.fertilize(block)` replaces the `fertilize` world action and returns whether the block was a target. Bone meal stays in the hand on a block that is no target. The server runs the block's `onBoneMeal` hook and falls back to one random tick for a family that has no hook yet.
+
+- [`37f9256`](https://github.com/JSPrismarine/JSPrismarine/commit/37f92569c123eb4cce72fdf4b7784ff65a16af6b) Thanks [@filiphsps](https://github.com/filiphsps)! - Keep a chest shut under a block that conducts redstone, as Java's `ChestBlock` and `EnderChestBlock` do. A double chest stays shut when either half is covered. The new `chestOpeningBlocked` rule decides this, and the click is still taken.
+
+- [`7b8e825`](https://github.com/JSPrismarine/JSPrismarine/commit/7b8e82568b949d9d54e371023622184c829d391b) Thanks [@filiphsps](https://github.com/filiphsps)! - Open copper chests. Every copper chest, weathered or waxed, opens the container screen as a chest does. Before, none of them opened at all. `inventory/blockContainers` is now exported.
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+
+- [#3983](https://github.com/JSPrismarine/JSPrismarine/pull/3983) [`773fde4`](https://github.com/JSPrismarine/JSPrismarine/commit/773fde4f1488e849e4bd639797e02c9a22b936b3) Thanks [@filiphsps](https://github.com/filiphsps)! - The ender dragon flies head first on Java clients. A Java client draws the dragon facing away from its yaw, since Java's dragon `yRot` points at its tail, and the server sent it the yaw the dragon faces, so it flew backwards ([#3956](https://github.com/JSPrismarine/JSPrismarine/issues/3956)). The Java presenter now turns the dragon's yaw and head yaw around in `Spawn Entity`, `Teleport Entity` and `Set Head Rotation`.
+
+- [#3983](https://github.com/JSPrismarine/JSPrismarine/pull/3983) [`57e9479`](https://github.com/JSPrismarine/JSPrismarine/commit/57e947918de8ad582b468491c5b8b0da871cd75d) Thanks [@filiphsps](https://github.com/filiphsps)! - Four end crystals on the exit podium's rim summon the dragon again. The fight looked for each crystal a block higher than a crystal placed on the rim stands, so no arrangement started the respawn. It now takes a crystal whose box overlaps each of the four cells two blocks out from the portal's center and one up, as Java's `EnderDragonFight.tryRespawn` does.
+  
+  The dragon heals from the nearest crystal within 32 blocks of it, and breaking that crystal deals the dragon 10 damage to the head, which it takes in full, as Java's `EnderDragon.onCrystalDestroyed` does. Before, breaking a crystal never hurt the dragon. A damage source can name the `head` part through the new optional `DamageSourceFacts.part`.
+
+- [`97882d9`](https://github.com/JSPrismarine/JSPrismarine/commit/97882d9f92de8dbf17d40fe246add21cea293f28) Thanks [@filiphsps](https://github.com/filiphsps)! - Charge an enchanting table's row as vanilla does. The row's cost is the level a player needs, and taking it spends one, two or three levels by its place. A creative player needs no levels. A book becomes an enchanted book and gives up one of several enchantments drawn, as Java's table does.
+
+- [`65161af`](https://github.com/JSPrismarine/JSPrismarine/commit/65161af0f2b1cbbded9e3ac987f837e142f7ef44) Thanks [@filiphsps](https://github.com/filiphsps)! - Hand the player the plant a flower pot gives back, as Java's `FlowerPotBlock.useWithoutItem` does, instead of dropping it on the ground. A block's `onPlayerInteract` result can now carry `givesItem`, which the server puts in the inventory, or on the ground when that is full.
+
+- [#3974](https://github.com/JSPrismarine/JSPrismarine/pull/3974) [`9e3a3a9`](https://github.com/JSPrismarine/JSPrismarine/commit/9e3a3a9cf473a14e6c8384ec2b8bc6ee1cffd783) Thanks [@filiphsps](https://github.com/filiphsps)! - A Bun server encrypts its Java players' connections with the native networking library's AES-CFB8. Bun's `node:crypto` has no `aes-128-cfb8`, so the server ran AES in JavaScript, one block for every byte it sent or read. The JavaScript cipher stays for a machine with no native build, and for a build published before the native cipher. Node.js keeps its own `aes-128-cfb8`.
+
+- [#3982](https://github.com/JSPrismarine/JSPrismarine/pull/3982) [`ef2901d`](https://github.com/JSPrismarine/JSPrismarine/commit/ef2901d78ecbd4f6917ae4ad7a538a4ef88d7887) Thanks [@filiphsps](https://github.com/filiphsps)! - Sending a chunk to a Java player costs far less light work. The server read each chunk's light one block at a time, and every read settled the chunk and its eight neighbors, so one chunk paid that bookkeeping hundreds of thousands of times. `LightEngine.getSectionLight` reads a whole section's levels in one call, and the server settles the chunk once for each section it sends.
+
+- [`0ab2f3e`](https://github.com/JSPrismarine/JSPrismarine/commit/0ab2f3e9e1b5a8418ecd633e5f2f154f8cfab246) Thanks [@filiphsps](https://github.com/filiphsps)! - Keep a block entity across a block write that leaves a block of the same block entity type, as Java does, so a barrel opening, a furnace lighting or a copper chest being waxed keeps what it holds.
+
+- [`27a77f1`](https://github.com/JSPrismarine/JSPrismarine/commit/27a77f17540c5a5529c8a8501ac91f69f589885b) Thanks [@filiphsps](https://github.com/filiphsps)! - Keep blocks standing where Java keeps them when a neighbor changes. Huge mushroom blocks, mangrove roots and chains no longer break when the block under them goes. They now take the plain block family instead of the plant and climbing families. A candle stays without a block under it, as Java's does. A candle cake still breaks. A flower pot no longer breaks when the block under it goes.
+
+- [`b3cfe3e`](https://github.com/JSPrismarine/JSPrismarine/commit/b3cfe3ecaf42867c622c362741f09b29adbc8956) Thanks [@filiphsps](https://github.com/filiphsps)! - Refuse a placement Java's item refuses. A new `survivesPlacement` block hook answers whether a block would stay where it goes. Every family with an `onPlace` or neighbor rule implements it by running those rules in a scratch world, and the server keeps the item in hand when the answer is no. So a door, torch, rail, wire or plant with nothing to hold it is no longer placed. A door is also refused under a block that does not give way, instead of overwriting it. Seagrass and kelp go down only in water. A sea pickle is placed dead out of water, and it and seagrass stand on stone as on sand. A torch picks floor or wall from the player's look, as Java's does. Bamboo and kelp blocks no longer break without soil under them, and the bamboo shelf acts as a shelf.
+
+- [#3991](https://github.com/JSPrismarine/JSPrismarine/pull/3991) [`6deb35d`](https://github.com/JSPrismarine/JSPrismarine/commit/6deb35d18579710257cb53f2695d92b9f3a300f8) Thanks [@filiphsps](https://github.com/filiphsps)! - Random ticks no longer look each ticking section's chunk up again. The world already holds the chunk when it lists the sections to draw from, and now hands each section over with its corner, so a tick makes one chunk lookup fewer per ticking section of every simulated chunk.
+
+- [`0d9c597`](https://github.com/JSPrismarine/JSPrismarine/commit/0d9c597c4a51c359308c9b8e9218db7e77c153c5) Thanks [@filiphsps](https://github.com/filiphsps)! - Let a block behavior say how an entity it spawns starts, with the event it spawns with and the way it faces, through `spawnEntity` and the content entity access, and read the time of day with `dayTime`.
+
+- [`9cbb46c`](https://github.com/JSPrismarine/JSPrismarine/commit/9cbb46ce3ded2567529a0462ddb11e4112fef97c) Thanks [@filiphsps](https://github.com/filiphsps)! - Follow each bed's own dimension rule. A straw bed reads `straw_bed_rule`, so it no longer sets a spawn in the Overworld. A bed blows up where its rule sets `destroy_on_use`, which the new `respawnBlockExplodesIn` answers, as Java's bed does.
+
+- [#3995](https://github.com/JSPrismarine/JSPrismarine/pull/3995) [`8d5ff50`](https://github.com/JSPrismarine/JSPrismarine/commit/8d5ff50b73668be2f3eaf20f71822de8c52cf3e6) Thanks [@filiphsps](https://github.com/filiphsps)! - A server whose terrain cache on disk has filled no longer lists and checks every cached tile each time it generates a new one. Eviction freed only the room one write needed, so a full cache stayed full and the next tile was over the budget again: with the default 1024 MB, a server scanned its five thousand records for every tile while players explored, which was an eighth of its main thread. Eviction now frees the cache down to three quarters of `terrain-cache-size-mb`, so scans fall back to one every 256 writes. `TerrainProtoCache` reports each directory scan as a `scan` event.
+
+- [#4003](https://github.com/JSPrismarine/JSPrismarine/pull/4003) [`b8687be`](https://github.com/JSPrismarine/JSPrismarine/commit/b8687be357f361d723b47cef88740e0c2bd980c6) Thanks [@filiphsps](https://github.com/filiphsps)! - Merge two stacks in a click only when they are the same item with the same name and components, so a named or enchanted stack takes in no plain one, on either edition. A trade's payment covers a want only when it carries every component the want names, two wants of one item take whichever slot covers each, and a Java client is shown a trade's second price as the player pays it now.
+
+- [`ee61669`](https://github.com/JSPrismarine/JSPrismarine/commit/ee61669226eeb25888f8dd74db8c62dc2da3951b) Thanks [@filiphsps](https://github.com/filiphsps)! - Read a blast's `minecraft:explode` parameters: a wind charge's burst no longer breaks blocks under `mobGriefing` or hurts what it reaches, shoves by its knockback scaling, plays its own sound, and triggers the blocks its rays reach.
+- Updated dependencies [[`cc47d55`](https://github.com/JSPrismarine/JSPrismarine/commit/cc47d553ee33d12cbee38e471ee7b5198476005e), [`e793fb5`](https://github.com/JSPrismarine/JSPrismarine/commit/e793fb5ff214ecda2f85c154e180ba0f2f35f7d8), [`3ed14b2`](https://github.com/JSPrismarine/JSPrismarine/commit/3ed14b290c296fd1616df14f0f1a34cc613a13c7), [`534c823`](https://github.com/JSPrismarine/JSPrismarine/commit/534c823c52b3c564a5b1a12d72469e33909844c7), [`17f62b0`](https://github.com/JSPrismarine/JSPrismarine/commit/17f62b04fe0a23c0679aa71a54ac833aa94b59af), [`ac434fc`](https://github.com/JSPrismarine/JSPrismarine/commit/ac434fcbd454e8901ed82a3d1414c775b82d8b25), [`5cb97e9`](https://github.com/JSPrismarine/JSPrismarine/commit/5cb97e94daa518c076694e1ab589169f36de40a7), [`82252a3`](https://github.com/JSPrismarine/JSPrismarine/commit/82252a3f77ea91506f2052f13ecf1e8fa3925faa), [`40bb39e`](https://github.com/JSPrismarine/JSPrismarine/commit/40bb39e61ab506129ec2fcfc41e86f2e0d10b041), [`844c9a1`](https://github.com/JSPrismarine/JSPrismarine/commit/844c9a1887e0afccca82250ace257bb4360d5638), [`068721f`](https://github.com/JSPrismarine/JSPrismarine/commit/068721f3e0d1cf1a8a2d2f56dc75e11e06de089d), [`37f9256`](https://github.com/JSPrismarine/JSPrismarine/commit/37f92569c123eb4cce72fdf4b7784ff65a16af6b), [`0f2c186`](https://github.com/JSPrismarine/JSPrismarine/commit/0f2c186a19d9c08ec9ae99b551cb07dfde10bdb2), [`b7b311a`](https://github.com/JSPrismarine/JSPrismarine/commit/b7b311a2c1a3e9692b30fd5fe5ea1694be6a1ad5), [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121), [`75bad6a`](https://github.com/JSPrismarine/JSPrismarine/commit/75bad6a5bea21dd7185771dec36763628abf5365), [`3e7ab89`](https://github.com/JSPrismarine/JSPrismarine/commit/3e7ab89117c12d0c7e7074078f44739e58e42778), [`6321e33`](https://github.com/JSPrismarine/JSPrismarine/commit/6321e33e192dd76c2b6ad589abf9dd78dbbdc68f), [`b8681e4`](https://github.com/JSPrismarine/JSPrismarine/commit/b8681e4290a79cf2c169096c9bd1fa4a9fe05c61), [`65161af`](https://github.com/JSPrismarine/JSPrismarine/commit/65161af0f2b1cbbded9e3ac987f837e142f7ef44), [`0ad9d24`](https://github.com/JSPrismarine/JSPrismarine/commit/0ad9d24846989d43ed3ea9754cdda414758e18df), [`445ad99`](https://github.com/JSPrismarine/JSPrismarine/commit/445ad995340b7dbabe23c180f1a773453b177ec8), [`ef2901d`](https://github.com/JSPrismarine/JSPrismarine/commit/ef2901d78ecbd4f6917ae4ad7a538a4ef88d7887), [`1fc595a`](https://github.com/JSPrismarine/JSPrismarine/commit/1fc595a3b32528ce6ff12a7016c725700076029c), [`cde9319`](https://github.com/JSPrismarine/JSPrismarine/commit/cde931958e8ed6f9db01744c8ea49be3fe588ece), [`4272b15`](https://github.com/JSPrismarine/JSPrismarine/commit/4272b152fbbb8301f1d04a553f4e9aa8a580beac), [`304af96`](https://github.com/JSPrismarine/JSPrismarine/commit/304af9605f3d0a6a7675c33849bd5d54e0cca92a), [`711f3d9`](https://github.com/JSPrismarine/JSPrismarine/commit/711f3d91b00e7ef38d88ca0da67aa485bd29996f), [`2ca7695`](https://github.com/JSPrismarine/JSPrismarine/commit/2ca76950a5d964df746f76a9ca1fdee7b24570dd), [`3eae634`](https://github.com/JSPrismarine/JSPrismarine/commit/3eae634d6c3103b675a97b15ff268cccf0c8cee5), [`343c75d`](https://github.com/JSPrismarine/JSPrismarine/commit/343c75dc0054a9ee5138384a0d8a22cf1f82e125), [`89ae12e`](https://github.com/JSPrismarine/JSPrismarine/commit/89ae12e4bc77970f3f6233731659db7bb1b94454), [`27a77f1`](https://github.com/JSPrismarine/JSPrismarine/commit/27a77f17540c5a5529c8a8501ac91f69f589885b), [`7f4cffe`](https://github.com/JSPrismarine/JSPrismarine/commit/7f4cffea30d49e8992522ae3b794f177e70418d4), [`b3cfe3e`](https://github.com/JSPrismarine/JSPrismarine/commit/b3cfe3ecaf42867c622c362741f09b29adbc8956), [`d512615`](https://github.com/JSPrismarine/JSPrismarine/commit/d5126159854baaf39bbe07ce155700a173d519b1), [`806644a`](https://github.com/JSPrismarine/JSPrismarine/commit/806644ad46093c14e57b037ed958df772ab5e608), [`60a5236`](https://github.com/JSPrismarine/JSPrismarine/commit/60a523665a405f038116c06e90e2ea9967642226), [`d26e0fb`](https://github.com/JSPrismarine/JSPrismarine/commit/d26e0fb1312096f7a87fc7cd8052ccde4c801bfc), [`79b8419`](https://github.com/JSPrismarine/JSPrismarine/commit/79b8419baf92f4b1f246a70eea93c8c09c160496), [`2d2b15f`](https://github.com/JSPrismarine/JSPrismarine/commit/2d2b15f75d7e22866ff0c6bd5c04c4f4103357db), [`0d9c597`](https://github.com/JSPrismarine/JSPrismarine/commit/0d9c597c4a51c359308c9b8e9218db7e77c153c5), [`c79ab70`](https://github.com/JSPrismarine/JSPrismarine/commit/c79ab702634debbbe177c8358bddaa8a5926e726), [`25443af`](https://github.com/JSPrismarine/JSPrismarine/commit/25443af4cde92df0dca4fb3152b2b9ef2d8cce48), [`3644077`](https://github.com/JSPrismarine/JSPrismarine/commit/3644077e99595d53a6a47381a3c889e12013687a), [`d664b77`](https://github.com/JSPrismarine/JSPrismarine/commit/d664b777161ace5148c438cadc2d4a19503baf0f), [`e6f683f`](https://github.com/JSPrismarine/JSPrismarine/commit/e6f683f7d8f23f1ab5d4db45798d3e0b65f46e04)]:
+  - @jsprismarine/block-behaviors@0.28.0
+  - @jsprismarine/bedrock-data@0.28.0
+  - @jsprismarine/mapping@0.28.0
+  - @jsprismarine/minecraft@0.28.0
+  - @jsprismarine/protocol@0.28.0
+  - @jsprismarine/features@0.28.0
+  - @jsprismarine/blocks@0.28.0
+  - @jsprismarine/item-behaviors@0.28.0
+  - @jsprismarine/addon-tools@0.28.0
+  - @jsprismarine/advancements@0.28.0
+  - @jsprismarine/auth@0.28.0
+  - @jsprismarine/binaryutils@0.28.0
+  - @jsprismarine/brigadier@0.28.0
+  - @jsprismarine/chunkgen@0.28.0
+  - @jsprismarine/color-parser@0.28.0
+  - @jsprismarine/commands@0.28.0
+  - @jsprismarine/console-protocol@0.28.0
+  - @jsprismarine/content@0.28.0
+  - @jsprismarine/enchantments@0.28.0
+  - @jsprismarine/engine-systems@0.28.0
+  - @jsprismarine/entities@0.28.0
+  - @jsprismarine/entity-brains@0.28.0
+  - @jsprismarine/entity-goals@0.28.0
+  - @jsprismarine/errors@0.28.0
+  - @jsprismarine/items@0.28.0
+  - @jsprismarine/java-packs@0.28.0
+  - @jsprismarine/kernel@0.28.0
+  - @jsprismarine/leveldb@0.28.0
+  - @jsprismarine/lighting@0.28.0
+  - @jsprismarine/logger@0.28.0
+  - @jsprismarine/loot@0.28.0
+  - @jsprismarine/management-protocol@0.28.0
+  - @jsprismarine/math@0.28.0
+  - @jsprismarine/mcfunction@0.28.0
+  - @jsprismarine/native-network@0.28.0
+  - @jsprismarine/nbt@0.28.0
+  - @jsprismarine/nethernet@0.28.0
+  - @jsprismarine/packs@0.28.0
+  - @jsprismarine/predicates@0.28.0
+  - @jsprismarine/raknet@0.28.0
+  - @jsprismarine/recipes@0.28.0
+  - @jsprismarine/spawning@0.28.0
+  - @jsprismarine/structures@0.28.0
+  - @jsprismarine/trading@0.28.0
+  - @jsprismarine/worldgen@0.28.0
+
 ## 0.27.0
 
 ### Minor Changes

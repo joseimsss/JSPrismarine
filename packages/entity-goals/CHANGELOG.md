@@ -1,5 +1,18 @@
 # @jsprismarine/entity-goals
 
+## 0.28.0
+
+### Patch Changes
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+
+- [#3998](https://github.com/JSPrismarine/JSPrismarine/pull/3998) [`c79ab70`](https://github.com/JSPrismarine/JSPrismarine/commit/c79ab702634debbbe177c8358bddaa8a5926e726) Thanks [@filiphsps](https://github.com/filiphsps)! - A squid resting on the sea floor no longer searches for a path on every tick. `minecraft:behavior.squid_move_away_from_ground` asked the navigator for a path four blocks straight up, which almost never resolved through open water, so the goal stopped at once and started again the next tick. It now steers the squid up directly, as Java's squid swims without a path finder, and holds the move for 20 ticks.
+- Updated dependencies [[`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121), [`89ae12e`](https://github.com/JSPrismarine/JSPrismarine/commit/89ae12e4bc77970f3f6233731659db7bb1b94454)]:
+  - @jsprismarine/content@0.28.0
+  - @jsprismarine/entities@0.28.0
+  - @jsprismarine/errors@0.28.0
+  - @jsprismarine/math@0.28.0
+
 ## 0.27.0
 
 ### Minor Changes

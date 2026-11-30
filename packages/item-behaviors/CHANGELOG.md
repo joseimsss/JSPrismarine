@@ -1,5 +1,20 @@
 # @jsprismarine/item-behaviors
 
+## 0.28.0
+
+### Minor Changes
+
+- [`844c9a1`](https://github.com/JSPrismarine/JSPrismarine/commit/844c9a1887e0afccca82250ace257bb4360d5638) Thanks [@filiphsps](https://github.com/filiphsps)! - Bone meal asks the block whether it takes the bone meal. `WorldActions.fertilize(block)` replaces the `fertilize` world action and returns whether the block was a target. Bone meal stays in the hand on a block that is no target. The server runs the block's `onBoneMeal` hook and falls back to one random tick for a family that has no hook yet.
+
+### Patch Changes
+
+- [#3999](https://github.com/JSPrismarine/JSPrismarine/pull/3999) [`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121) Thanks [@renovate](https://github.com/apps/renovate)! - chore(deps): update dependency glob to v14.0.7
+
+- [`2d2b15f`](https://github.com/JSPrismarine/JSPrismarine/commit/2d2b15f75d7e22866ff0c6bd5c04c4f4103357db) Thanks [@filiphsps](https://github.com/filiphsps)! - Spawn a spawn egg's mob inside the water or lava source it was used at, as Java's `SpawnEggItem.use` does, rather than on top of it.
+- Updated dependencies [[`b195a6a`](https://github.com/JSPrismarine/JSPrismarine/commit/b195a6ad225881ee1f231276eeaea8c70ee82121)]:
+  - @jsprismarine/content@0.28.0
+  - @jsprismarine/items@0.28.0
+
 ## 0.27.0
 
 ### Minor Changes
